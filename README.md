@@ -1,12 +1,12 @@
-# Chasing the Braves | Page draft
+# Chasing the Braves
 
-Review the companion names before publishing. The MLB park memory blocks reproduce the workbook with two approved factual corrections. The Bristol and second Chase Field memories reproduce Todd’s messages as written. The Florida section shows companions only where the workbook names them. The separate group games are acknowledged in a note below the full tracker. Keep only the moments and names you want to share. The HTML has a Working draft badge and a `noindex` tag. Noindex is not privacy; someone with the deployed address could still read the page. Remove both when you're ready to publish.
+Review the companion names before publishing. The MLB park memory blocks reproduce the workbook with two approved factual corrections. The Bristol and second Chase Field memories reproduce Todd’s messages as written. The Florida section shows companions only where the workbook names them. The separate group games are acknowledged in a note below the full tracker. Keep only the moments and names you want to share.
 
 ## Project repository: `chasing-the-braves`
 
 1. Unzip this package. Upload `index.html`, `styles.css`, this README and the `assets/` folder to the root of the `chasing-the-braves` repo on `main`. Do not upload the ZIP itself or wrap these files in an extra folder.
-2. To preview on GitHub Pages when you are comfortable with anyone being able to read this draft, go to **Settings > Pages**. Set **Source** to **Deploy from a branch**, select `main` and `/` (root), then save. The expected address once Pages has deployed is <https://todkap.github.io/chasing-the-braves/>.
-3. When the draft is ready for readers, remove the Working draft paragraph, the `noindex` meta tag and its adjacent draft comment in `index.html`. The address does not need to change. Add a link to it from Writing on the main site if you want one; this ZIP does not change the main site.
+2. To publish on GitHub Pages, go to **Settings > Pages**. Set **Source** to **Deploy from a branch**, select `main` and `/` (root), then save. The expected address once Pages has deployed is <https://todkap.github.io/chasing-the-braves/>.
+3. To feature the project on the main site, use the separately supplied homepage update. This ZIP only updates the project repository.
 
 For a local private preview, open the unzipped `index.html` beside `styles.css` and `assets/`. The 25 photos and verified copy of the site's stylesheet are included. Navigation links go back to the main todkap.github.io site. The facts and photos link to their sources. No live API calls run on page load.
 

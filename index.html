@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Draft: remove the noindex tag and red draft label after the copy and photos are reviewed. -->
-<meta name="robots" content="noindex">
 <title>Chasing the Braves | Todd Kaplinger</title>
 <meta name="description" content="Following the Braves from Atlanta to ballparks around the majors and back to Florida for spring training.">
 <link rel="stylesheet" href="styles.css">
@@ -16,7 +14,6 @@
   .ballparks .section-head { margin-bottom: 24px; }
   .ballparks .section-head .eyebrow { color: var(--soft-red); }
   .ballparks a:focus-visible, .tracker-scroll:focus-visible { outline: 2px solid var(--carolina-bright); outline-offset: 4px; }
-  .draft-mark { display: inline-block; border: 1px solid #a75a70; border-radius: 5px; padding: 3px 8px; margin: 0 0 18px; color: var(--soft-red); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
   .ballparks h1 { font-size: clamp(2.65rem, 6.6vw, 4.5rem); letter-spacing: -.035em; line-height: 1.04; max-width: 22ch; }
   .ballparks h1 .accent { color: var(--carolina-bright); }
   .intro-inner { max-width: 68ch; }
@@ -149,6 +146,11 @@
     .park-entry:has(.park-memories) :is(.park-memories, .companion, .venue-facts, .game-log) { grid-column: 1 / -1; }
   }
   .park-memories blockquote a { text-decoration: underline; overflow-wrap: anywhere; }
+  .fenway-visits { margin: 10px 0 7px; }
+  .park-copy p.fenway-first:not(.park-meta), .fenway-first { color: var(--muted); font-size: .78rem; line-height: 1.5; }
+  .fenway-first strong { color: var(--carolina-bright); font-weight: 650; }
+  .fenway-visits .trip-list { margin: 5px 0 0; }
+  @media (max-width: 560px) { .park-entry .fenway-visits { grid-column: 1 / -1; grid-row: 3; } }
 </style>
 </head>
 <body>
@@ -170,10 +172,9 @@
     <div class="wrap">
       <div class="intro-grid">
       <div class="section-head intro-inner">
-        <p class="draft-mark">Working draft</p>
         <p class="eyebrow">Baseball · December 2026</p>
         <h1 id="title">Chasing the <span class="accent">Braves</span></h1>
-        <p>During the <a href="https://www.mlb.com/news/mlb-lockout-begins-december-2-2026">MLB lockout</a>, I started looking back at the ballparks I've been to. My first Braves game was in Atlanta, at Turner Field, sometime after 2000. Since then, a lot of my baseball trips have been for a whole series. As for Braves home games, I've been to too many series to count.</p>
+        <p>During the <a href="https://www.mlb.com/news/mlb-lockout-begins-december-2-2026">MLB lockout</a>, I started looking back at the ballparks I've been to. My first Braves game was in Atlanta, at Turner Field, sometime in 2001, I think. Since then, a lot of my baseball trips have been for a whole series. As for Braves home games, I've been to too many series to count.</p>
         <p>I've seen a game at 20 of the 30 current MLB parks. That's 20 down, 10 to go. The Braves list is a little different: I've seen them at 14 of those parks, and I want to go back for the Braves at the ones where I saw somebody else.</p>
         <p class="raw-note-intro">These are quick, first-thought memories, left as I wrote them.</p>
         <p>The trips and games listed here are the ones I have records for. They're a small slice of the Braves games I've been to.</p>
@@ -224,7 +225,7 @@
           <div class="park-ident"><p class="park-meta">Boston Red Sox <span aria-hidden="true">·</span> Braves game</p>
           <h3>Fenway Park</h3></div>
           <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">The first big league stadium I saw a live baseball game.  Was amazing walking out from the concourse and seeing the field completely lit up for the night game.  Got to see Harvey&#x27;s Wallbangers during their historic 1982 run.</blockquote></figure>
-          <ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> May 16–18, 2025 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Boston: Atlanta Braves Road Trip</span></li></ul>
+          <div class="fenway-visits"><p class="fenway-first"><strong>First game:</strong> September 1982 (as I remember it)</p><ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> May 16–18, 2025 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Boston: Atlanta Braves Road Trip</span></li></ul></div>
           <p class="companion"><strong>With (across visits):</strong> Tina, Mom and Dad</p>
           <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Fenway_Park" aria-label="Opening year source for Fenway Park">Opened 1912</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=3" aria-label="Capacity and surface source for Fenway Park">37,755 listed capacity</a> · Grass<br><a href="https://www.mlb.com/redsox/ballpark/facts-figures" aria-label="Outfield dimensions source for Fenway Park">Outfield</a> (L/C/R): 310/390/302 ft</p>
           <details class="game-log"><summary>Games (3)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="777908"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/777908/feed/live" aria-label="Official MLB box score for Atlanta Braves at Boston Red Sox, May 16, 2025">May 16, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Boston Red Sox</span><span class="game-line">Starters: Chris Sale / Garrett Crochet</span><span class="game-line"><span class="game-result">W: Chris Sale</span> <span class="game-result">· L: Garrett Crochet</span> <span class="game-result">· SV: Raisel Iglesias</span></span></li><li data-game="777893"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/777893/feed/live" aria-label="Official MLB box score for Atlanta Braves at Boston Red Sox, May 17, 2025">May 17, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Boston Red Sox</span><span class="game-line">Starters: Grant Holmes / Lucas Giolito</span><span class="game-line"><span class="game-result">W: Aroldis Chapman</span> <span class="game-result">· L: Pierce Johnson</span> <span class="game-result">· SV: none</span></span></li><li data-game="777876"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/777876/feed/live" aria-label="Official MLB box score for Atlanta Braves at Boston Red Sox, May 18, 2025">May 18, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Boston Red Sox</span><span class="game-line">Starters: Spencer Schwellenbach / Brayan Bello</span><span class="game-line"><span class="game-result">W: Spencer Schwellenbach</span> <span class="game-result">· L: Brayan Bello</span> <span class="game-result">· SV: none</span></span></li></ul></details>
