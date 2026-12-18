@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Draft: remove the noindex tag and red draft label after the copy and photos are reviewed. -->
+<meta name="robots" content="noindex">
+<title>Chasing the Braves | Todd Kaplinger</title>
+<meta name="description" content="Following the Braves from Atlanta to ballparks around the majors and back to Florida for spring training.">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Page-only styles. The site navigation, typography, and palette come from styles.css. */
+  .ballparks { --soft-red: #f5a7ba; }
+  .ballparks section { padding: 52px 0; scroll-margin-top: 110px; }
+  .ballparks section:not(:last-child) { border-bottom: 1px solid var(--line); }
+  .ballparks .section-head { margin-bottom: 24px; }
+  .ballparks .section-head .eyebrow { color: var(--soft-red); }
+  .ballparks a:focus-visible, .tracker-scroll:focus-visible { outline: 2px solid var(--carolina-bright); outline-offset: 4px; }
+  .draft-mark { display: inline-block; border: 1px solid #a75a70; border-radius: 5px; padding: 3px 8px; margin: 0 0 18px; color: var(--soft-red); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+  .ballparks h1 { font-size: clamp(2.65rem, 6.6vw, 4.5rem); letter-spacing: -.035em; line-height: 1.04; max-width: 22ch; }
+  .ballparks h1 .accent { color: var(--carolina-bright); }
+  .intro-inner { max-width: 68ch; }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+  .intro-grid .section-head { margin-bottom: 0; }
+  .intro-feature { max-width: 410px; justify-self: end; width: 100%; }
+  .intro-feature .park-photo { border: 1px solid var(--line); }
+  .intro-inner > p:not(.eyebrow):not(.draft-mark) { margin-top: 16px; font-size: 1.05rem; color: var(--ink); }
+  .intro-inner a { text-decoration: underline; text-underline-offset: 3px; }
+  .ballparks .opening { padding-top: 60px; background: radial-gradient(730px 290px at 90% 5%, rgba(123,175,212,.13), transparent 75%); }
+  .scoreboard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; border: 1px solid var(--line); border-radius: 9px; background: var(--navy-2); }
+  .score { display: flex; flex-direction: column; padding: 14px 18px 16px; }
+  .score + .score { border-left: 1px solid var(--line); }
+  .score dt { font-size: .83rem; line-height: 1.3; color: var(--muted); }
+  .score dd { order: -1; color: var(--carolina-bright); font-weight: 700; font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.2; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .score-key { margin-top: 10px; color: var(--muted); font-size: .9rem; }
+  .jump-links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; }
+  .jump-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .91rem; font-weight: 600; }
+  .parks-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 28px; }
+  .park-entry { display: grid; grid-template-columns: minmax(0,1fr) minmax(105px, 36%); gap: 14px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); }
+  .park-meta { color: var(--carolina-bright); font-size: .74rem; letter-spacing: .05em; font-weight: 650; text-transform: uppercase; line-height: 1.35; margin-bottom: 6px; }
+  .park-meta span { margin: 0 2px; }
+  .park-entry h3, .spring-entry h3, .next-list h3 { font-size: 1.06rem; line-height: 1.3; margin-bottom: 7px; color: var(--ink); }
+  .park-copy p:not(.park-meta) { font-size: .91rem; color: var(--muted); }
+  .park-copy p.venue-facts:not(.park-meta), .venue-facts { font-size: .78rem; line-height: 1.5; color: var(--muted); margin-top: 10px; }
+  .venue-facts a, figcaption a { text-decoration: underline; text-underline-offset: 2px; }
+  .venue-photo figcaption { color: var(--muted); font-size: .72rem; line-height: 1.35; padding-top: 5px; overflow-wrap: anywhere; }
+  .spring-banner { display: flex; align-items: center; gap: 21px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--navy-2); margin: 0 0 24px; }
+  .spring-banner .venue-photo { flex: 0 0 36%; max-width: 340px; }
+  .spring-banner p { max-width: 53ch; color: var(--muted); }
+  .spring-banner strong { color: var(--carolina-bright); }
+  .former-tour { max-width: 72ch; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .former-tour h3 { font-size: 1.06rem; }
+  .former-tour .companion { font-size: .85rem; color: var(--muted); }
+  .memory-note { margin: 10px 0 8px; padding: 11px 13px; min-width: 0; background: rgba(123,175,212,.085); border-left: 3px solid var(--carolina); border-radius: 0 6px 6px 0; }
+  .memory-note figcaption { color: var(--carolina-bright); font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 5px; }
+  .memory-note blockquote { color: var(--ink); font-size: .94rem; line-height: 1.53; white-space: pre-wrap; overflow-wrap: break-word; }
+  .ballparks .intro-inner > .raw-note-intro { color: var(--carolina-bright); font-size: .96rem; }
+  .spring-banner a, #spring-training .section-head a { text-decoration: underline; text-underline-offset: 2px; }
+  .spring-with { margin-top: 8px; font-size: .85rem; }
+  .park-copy p + p { margin-top: 7px; }
+  .companion strong { color: var(--ink); }
+  .also-there { display: block; margin-top: 3px; color: var(--muted); font-size: .88em; line-height: 1.35; }
+  .tracker-footnote { border-top: 1px solid var(--line); padding-top: 13px; }
+  .park-copy .prompt, .prompt { color: var(--muted); font-style: italic; }
+  .photo-slot { aspect-ratio: 4/3; display: grid; place-items: center; min-width: 0; text-align: center; font-size: .73rem; line-height: 1.2; color: var(--muted); border: 1px dashed rgba(123,175,212,.48); border-radius: 7px; background: var(--navy-2); }
+  .park-photo { width: 100%; height: auto; border-radius: 7px; display: block; }
+  .spring-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2px 20px; }
+  .spring-entry { padding: 14px 0; border-top: 1px solid var(--line); }
+  .spring-entry ul, .next-list ul { list-style: none; }
+  .spring-entry li { font-size: .86rem; color: var(--muted); }
+  .spring-entry li + li { margin-top: 5px; }
+  .spring-entry li strong { color: var(--ink); font-weight: 550; display: block; }
+  .next-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+  .next-list { background: var(--navy-2); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+  .next-list li { border-top: 1px solid var(--line); padding: 8px 0 6px; }
+  .next-list li strong { font-size: .94rem; font-weight: 650; }
+  .next-list li span { display: block; color: var(--muted); font-size: .84rem; }
+  .next-note, .tracker-note { margin-top: 14px; color: var(--muted); font-size: .91rem; max-width: 74ch; }
+  .tracker-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 10px; }
+  .tracker { width: 100%; min-width: 950px; border-collapse: collapse; font-size: .85rem; text-align: left; }
+  .tracker th, .tracker td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .tracker thead th { background: var(--navy-2); color: var(--carolina-bright); }
+  .tracker tbody th { color: var(--ink); font-weight: 600; }
+  .tracker tbody td { color: var(--muted); }
+  .tracker tr:nth-child(even) { background: rgba(123,175,212,.055); }
+  .tracker tr:last-child td, .tracker tr:last-child th { border-bottom: none; }
+  .ballparks + footer .note { margin-top: 20px; }
+  @media (max-width: 760px) {
+    .ballparks section { padding: 36px 0; scroll-margin-top: 134px; }
+    .ballparks .opening { padding-top: 28px; }
+    nav[aria-label="Site"] ul { gap: 4px 12px; }
+    .intro-grid { display: block; }
+    .intro-feature { display: none; }
+    .parks-grid { grid-template-columns: 1fr; }
+    .spring-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .score { padding: 11px 9px; }
+  }
+  @media (max-width: 560px) {
+    .park-entry { row-gap: 0; }
+    .park-copy { display: contents; }
+    .park-entry .park-ident { grid-column: 1; grid-row: 1; }
+    .park-entry .venue-photo, .park-entry .photo-slot { grid-column: 2; grid-row: 1; }
+    .park-entry .memory-note, .park-entry .prompt { grid-column: 1 / -1; grid-row: 2; margin-top: 9px; }
+    .park-entry .companion { grid-column: 1 / -1; grid-row: 3; }
+    .park-entry .venue-facts { grid-column: 1 / -1; grid-row: 4; }
+  }
+  @media (max-width: 455px) {
+    .next-grid { grid-template-columns: 1fr; }
+    .spring-grid { gap: 2px 15px; }
+    .spring-banner { flex-direction: column; align-items: stretch; gap: 10px; }
+    .park-entry { grid-template-columns: minmax(0,1fr) minmax(96px, 35%); }
+    .ballparks .section-head { margin-bottom: 19px; }
+  }
+  @media (max-width: 360px) { .score dd { font-size: 1.31rem; white-space: nowrap; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .trip-list { list-style: none; padding: 0; margin: 10px 0 7px; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+  .trip-list li + li { margin-top: 5px; }
+  .trip-label { color: var(--carolina-bright); font-weight: 650; }
+  .speedway-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .speedway-copy { min-width: 0; }
+  .speedway-copy .trip-list { margin: 0 0 14px; }
+  .speedway-facts { color: var(--ink); line-height: 1.6; }
+  .speedway-memory p { color: var(--muted); font-size: .9rem; }
+  .speedway-layout .venue-photo { max-width: 540px; }
+  @media (max-width: 760px) { .speedway-layout { grid-template-columns: minmax(0,1fr); gap: 15px; } .speedway-layout .venue-photo { grid-row: 1; } }
+  @media (max-width: 560px) {
+    .park-entry .trip-list { grid-column: 1 / -1; grid-row: 3; }
+    .park-entry:has(.trip-list) .companion { grid-row: 4; }
+    .park-entry:has(.trip-list) .venue-facts { grid-row: 5; }
+  }
+  .game-log { margin: 12px 0 0; border: 1px solid var(--line); border-radius: 7px; background: var(--navy-2); min-width: 0; }
+  .game-log summary { min-height: 44px; padding: 10px; color: var(--carolina-bright); cursor: pointer; font-weight: 650; font-size: .85rem; line-height: 1.4; }
+  .game-log summary:focus-visible { outline: 2px solid var(--carolina-bright); outline-offset: 3px; }
+  .game-source-key { margin: 0 10px 8px; color: var(--muted); font-size: .73rem !important; line-height: 1.45; }
+  .game-log ul { list-style: none; padding: 0 10px; }
+  .game-log li { padding: 9px 0; border-top: 1px solid var(--line); font-size: .78rem; line-height: 1.52; color: var(--muted); }
+  .game-log li strong { color: var(--ink); }
+  .game-log .game-date { color: var(--carolina-bright); text-decoration: underline; text-underline-offset: 2px; }
+  .game-log .game-line { display: block; }
+  .game-result { display: inline-block; }
+  @media (max-width: 560px) { .park-entry .game-log { grid-column: 1 / -1; grid-row: 6; } }
+  @media (max-width: 560px) { .park-entry .park-memories { grid-column: 1 / -1; grid-row: 2; } }
+  .park-memories { min-width: 0; }
+  @media (min-width: 561px) {
+    .park-entry:has(.park-memories) { row-gap: 0; }
+    .park-entry:has(.park-memories) .park-copy { display: contents; }
+    .park-entry:has(.park-memories) .park-ident { grid-column: 1; grid-row: 1; }
+    .park-entry:has(.park-memories) .venue-photo { grid-column: 2; grid-row: 1; }
+    .park-entry:has(.park-memories) :is(.park-memories, .companion, .venue-facts, .game-log) { grid-column: 1 / -1; }
+  }
+  .park-memories blockquote a { text-decoration: underline; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<nav aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="https://todkap.github.io/">Todd Kaplinger<span class="dot">.</span></a>
+    <ul>
+      <li><a href="https://todkap.github.io/">Home</a></li>
+      <li><a href="https://todkap.github.io/writing.html" class="active">Writing</a></li>
+      <li><a href="https://todkap.github.io/patents.html">Patents</a></li>
+      <li><a href="https://todkap.github.io/about.html">About</a></li>
+      <li><a href="https://github.com/todkap">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/toddkaplinger/">LinkedIn</a></li>
+    </ul>
+  </div>
+</nav>
+<main class="ballparks">
+  <section class="opening" aria-labelledby="title">
+    <div class="wrap">
+      <div class="intro-grid">
+      <div class="section-head intro-inner">
+        <p class="draft-mark">Working draft</p>
+        <p class="eyebrow">Baseball · December 2026</p>
+        <h1 id="title">Chasing the <span class="accent">Braves</span></h1>
+        <p>During the <a href="https://www.mlb.com/news/mlb-lockout-begins-december-2-2026">MLB lockout</a>, I started looking back at the ballparks I've been to. My first Braves game was in Atlanta, at Turner Field, sometime after 2000. Since then, a lot of my baseball trips have been for a whole series. As for Braves home games, I've been to too many series to count.</p>
+        <p>I've seen a game at 20 of the 30 current MLB parks. That's 20 down, 10 to go. The Braves list is a little different: I've seen them at 14 of those parks, and I want to go back for the Braves at the ones where I saw somebody else.</p>
+        <p class="raw-note-intro">These are quick, first-thought memories, left as I wrote them.</p>
+        <p>The trips and games listed here are the ones I have records for. They're a small slice of the Braves games I've been to.</p>
+      </div>
+      <div class="intro-feature"><figure class="venue-photo"><img class="park-photo" src="assets/ballparks/truist-park.webp" width="780" height="585" alt="A daytime crowd at Truist Park seen from the upper stands" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Truist_Park_2025.jpg" title="Truist Park 2025.jpg">TarheelBornBred</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · resized</figcaption></figure></div>
+      </div>
+      <dl class="scoreboard" aria-label="Current MLB ballparks">
+        <div class="score"><dt>Any MLB game</dt><dd>20 / 30</dd></div>
+        <div class="score"><dt>Braves game</dt><dd>14 / 30</dd></div>
+        <div class="score"><dt>Still to see a game</dt><dd>10</dd></div>
+      </dl>
+      <p class="score-key">Current MLB parks only. A tour doesn't count as a game, and spring training has its own list.</p>
+      <p class="score-key">The Wikimedia Commons photos show the parks, not my own trips.</p>
+      <ul class="jump-links" aria-label="On this page">
+        <li><a href="#with-the-braves">With the Braves</a></li>
+        <li><a href="#former-parks">Former parks</a></li>
+        <li><a href="#other-games">Other games</a></li>
+        <li><a href="#speedway-classic">Speedway Classic</a></li>
+        <li><a href="#spring-training">Spring training</a></li>
+        <li><a href="#whats-left">What's left</a></li>
+        <li><a href="#tracker">Full tracker</a></li>
+      </ul>
+    </div>
+  </section>
+  <section id="with-the-braves" aria-labelledby="braves-heading">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">The Braves trail</p>
+        <h2 id="braves-heading">Where I've seen the Braves</h2>
+        <p>From home games in Atlanta to the parks I've visited for a Braves game or series.</p>
+      </header>
+      <!-- Replace a photo by updating the img source, width, height and alt text; if using your own photo, remove the Commons credit or replace it with your own. -->
+      <div class="parks-grid">
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Atlanta Braves <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Truist Park</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">First visit to Truist was en-route back from buying a car in Alabama.  Decided to split my travel up by spending the night with my favorite team.   Having seen the braves in numerous regular and postseason games, I still love going to the battery and watching my team battle.   </blockquote></figure>
+          <ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> Oct 5–8, 2026 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Atlanta: NLDS (Dodgers vs Braves)</span></li><li><span class="trip-label">Trip:</span> Oct 9–10, 2023 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Atlanta: NLDS: Phillies vs Braves</span></li><li><span class="trip-label">Trip:</span> Oct 10–13, 2022 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Braves NLDS 2022</span></li></ul>
+          <p class="companion"><strong>With:</strong> Cameron <span class="also-there">(and Adam)</span></p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Truist_Park" aria-label="Opening year source for Truist Park">Opened 2017</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=4705" aria-label="Capacity and surface source for Truist Park">40,819 listed capacity</a> · Grass<br><a href="https://www.mlb.com/braves/ballpark/information/guide" aria-label="Outfield dimensions source for Truist Park">Outfield</a> (L/C/R): 335/400/325 ft</p>
+          <details class="game-log"><summary>Games (5)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="849819"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/849819/feed/live" aria-label="Official MLB box score for Los Angeles Dodgers at Atlanta Braves, Oct 6, 2026">Oct 6, 2026</a></strong> <span aria-hidden="true">·</span> <span>Los Angeles Dodgers at Atlanta Braves</span><span class="game-line">Starters: Yoshinobu Yamamoto / Chris Sale</span><span class="game-line"><span class="game-result">W: Yoshinobu Yamamoto</span> <span class="game-result">· L: Chris Sale</span> <span class="game-result">· SV: Edwin Díaz</span></span></li><li data-game="849822"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/849822/feed/live" aria-label="Official MLB box score for Los Angeles Dodgers at Atlanta Braves, Oct 7, 2026">Oct 7, 2026</a></strong> <span aria-hidden="true">·</span> <span>Los Angeles Dodgers at Atlanta Braves</span><span class="game-line">Starters: Tyler Glasnow / Tyler Mahle</span><span class="game-line"><span class="game-result">W: Edgardo Henriquez</span> <span class="game-result">· L: Tyler Mahle</span> <span class="game-result">· SV: Edwin Díaz</span></span></li><li data-game="748563"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/748563/feed/live" aria-label="Official MLB box score for Philadelphia Phillies at Atlanta Braves, Oct 9, 2023">Oct 9, 2023</a></strong> <span aria-hidden="true">·</span> <span>Philadelphia Phillies at Atlanta Braves</span><span class="game-line">Starters: Zack Wheeler / Max Fried</span><span class="game-line"><span class="game-result">W: A.J. Minter</span> <span class="game-result">· L: Jeff Hoffman</span> <span class="game-result">· SV: Raisel Iglesias</span></span></li><li data-game="715743"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/715743/feed/live" aria-label="Official MLB box score for Philadelphia Phillies at Atlanta Braves, Oct 11, 2022">Oct 11, 2022</a></strong> <span aria-hidden="true">·</span> <span>Philadelphia Phillies at Atlanta Braves</span><span class="game-line">Starters: Ranger Suárez / Max Fried</span><span class="game-line"><span class="game-result">W: Seranthony Domínguez</span> <span class="game-result">· L: Max Fried</span> <span class="game-result">· SV: none</span></span></li><li data-game="715742"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/715742/feed/live" aria-label="Official MLB box score for Philadelphia Phillies at Atlanta Braves, Oct 12, 2022">Oct 12, 2022</a></strong> <span aria-hidden="true">·</span> <span>Philadelphia Phillies at Atlanta Braves</span><span class="game-line">Starters: Zack Wheeler / Kyle Wright</span><span class="game-line"><span class="game-result">W: Kyle Wright</span> <span class="game-result">· L: Zack Wheeler</span> <span class="game-result">· SV: Kenley Jansen</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/truist-park.webp" width="780" height="585" alt="A daytime crowd at Truist Park seen from the upper stands" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Truist_Park_2025.jpg" title="Truist Park 2025.jpg">TarheelBornBred</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Boston Red Sox <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Fenway Park</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">The first big league stadium I saw a live baseball game.  Was amazing walking out from the concourse and seeing the field completely lit up for the night game.  Got to see Harvey&#x27;s Wallbangers during their historic 1982 run.</blockquote></figure>
+          <ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> May 16–18, 2025 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Boston: Atlanta Braves Road Trip</span></li></ul>
+          <p class="companion"><strong>With (across visits):</strong> Tina, Mom and Dad</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Fenway_Park" aria-label="Opening year source for Fenway Park">Opened 1912</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=3" aria-label="Capacity and surface source for Fenway Park">37,755 listed capacity</a> · Grass<br><a href="https://www.mlb.com/redsox/ballpark/facts-figures" aria-label="Outfield dimensions source for Fenway Park">Outfield</a> (L/C/R): 310/390/302 ft</p>
+          <details class="game-log"><summary>Games (3)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="777908"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/777908/feed/live" aria-label="Official MLB box score for Atlanta Braves at Boston Red Sox, May 16, 2025">May 16, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Boston Red Sox</span><span class="game-line">Starters: Chris Sale / Garrett Crochet</span><span class="game-line"><span class="game-result">W: Chris Sale</span> <span class="game-result">· L: Garrett Crochet</span> <span class="game-result">· SV: Raisel Iglesias</span></span></li><li data-game="777893"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/777893/feed/live" aria-label="Official MLB box score for Atlanta Braves at Boston Red Sox, May 17, 2025">May 17, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Boston Red Sox</span><span class="game-line">Starters: Grant Holmes / Lucas Giolito</span><span class="game-line"><span class="game-result">W: Aroldis Chapman</span> <span class="game-result">· L: Pierce Johnson</span> <span class="game-result">· SV: none</span></span></li><li data-game="777876"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/777876/feed/live" aria-label="Official MLB box score for Atlanta Braves at Boston Red Sox, May 18, 2025">May 18, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Boston Red Sox</span><span class="game-line">Starters: Spencer Schwellenbach / Brayan Bello</span><span class="game-line"><span class="game-result">W: Spencer Schwellenbach</span> <span class="game-result">· L: Brayan Bello</span> <span class="game-result">· SV: none</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/fenway-park.webp" width="780" height="585" alt="Fenway Park from the seats above the Green Monster" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:View_of_Fenway_Park_from_the_top_of_the_Green_Monster.jpg" title="View of Fenway Park from the top of the Green Monster.jpg">Gatorfan252525</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Detroit Tigers <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Comerica Park (Fifth Third Park starting in 2027)</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Went to Detroit for my birthday with Cameron.   Loved the area around the stadium and the ballpark was amazing.  Down year for the Braves and the series did not mean much. It was fun to see Nacho Alvarez hit his only 2 HRs of the season in what ended up being Brian Snitkers final season managing the Braves.</blockquote></figure>
+          <ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> Sep 19–21, 2025 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Detroit: Atlanta Braves Road Trip</span></li></ul>
+          <p class="companion"><strong>With:</strong> Cameron</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Comerica_Park" aria-label="Opening year source for Comerica Park">Opened 2000</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=2394" aria-label="Capacity and surface source for Comerica Park">41,083 listed capacity</a> · Grass<br><a href="https://www.mlb.com/news/featured/comerica-park-guide-capacity-seating-chart-parking-and-more" aria-label="Outfield dimensions source for Comerica Park">Outfield</a> (L/C/R): 342/412/330 ft</p>
+          <details class="game-log"><summary>Games (3)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="776268"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/776268/feed/live" aria-label="Official MLB box score for Atlanta Braves at Detroit Tigers, Sep 19, 2025">Sep 19, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Detroit Tigers</span><span class="game-line">Starters: Bryce Elder / Charlie Morton</span><span class="game-line"><span class="game-result">W: Bryce Elder</span> <span class="game-result">· L: Charlie Morton</span> <span class="game-result">· SV: none</span></span></li><li data-game="776258"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/776258/feed/live" aria-label="Official MLB box score for Atlanta Braves at Detroit Tigers, Sep 20, 2025">Sep 20, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Detroit Tigers</span><span class="game-line">Starters: Joey Wentz / Keider Montero</span><span class="game-line"><span class="game-result">W: Dylan Dodd</span> <span class="game-result">· L: Will Vest</span> <span class="game-result">· SV: Raisel Iglesias</span></span></li><li data-game="776238"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/776238/feed/live" aria-label="Official MLB box score for Atlanta Braves at Detroit Tigers, Sep 21, 2025">Sep 21, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Detroit Tigers</span><span class="game-line">Starters: Spencer Strider / Casey Mize</span><span class="game-line"><span class="game-result">W: Spencer Strider</span> <span class="game-result">· L: Casey Mize</span> <span class="game-result">· SV: none</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/comerica-park.webp" width="780" height="585" alt="Baseball diamond at Comerica Park with the Detroit skyline behind the stands" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Detroit_Tigers_opening_game_at_Comerica_Park,_2007.jpg" title="Detroit Tigers opening game at Comerica Park, 2007.jpg">MJCdetroit</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Kansas City Royals <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Kauffman Stadium</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Decided to search for baseball teams that had direct flights from Raleigh that I have yet to have seen.   KC was high on the list for both the baseball and BBQ.   Loved the quick trip there and also getting to see the Negro League Museum.  Got to see 3 games whlle there.</blockquote></figure>
+          <ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> Jul 28–30, 2025 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Kansas City: Atlanta Braves Road Trip</span></li></ul>
+          <p class="companion"><strong>With:</strong> Solo</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Kauffman_Stadium" aria-label="Opening year source for Kauffman Stadium">Opened 1973</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=7" aria-label="Capacity and surface source for Kauffman Stadium">38,179 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=7" aria-label="Outfield dimensions source for Kauffman Stadium">Approx. outfield</a> (L/C/R): 325/410/326 ft</p>
+          <details class="game-log"><summary>Games (3)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="776971"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/776971/feed/live" aria-label="Official MLB box score for Atlanta Braves at Kansas City Royals, Jul 28, 2025">Jul 28, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Kansas City Royals</span><span class="game-line">Starters: Spencer Strider / Rich Hill</span><span class="game-line"><span class="game-result">W: Spencer Strider</span> <span class="game-result">· L: Rich Hill</span> <span class="game-result">· SV: Raisel Iglesias</span></span></li><li data-game="776955"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/776955/feed/live" aria-label="Official MLB box score for Atlanta Braves at Kansas City Royals, Jul 29, 2025">Jul 29, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Kansas City Royals</span><span class="game-line">Starters: Erick Fedde / Seth Lugo</span><span class="game-line"><span class="game-result">W: Seth Lugo</span> <span class="game-result">· L: Erick Fedde</span> <span class="game-result">· SV: Carlos Estévez</span></span></li><li data-game="776936"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/776936/feed/live" aria-label="Official MLB box score for Atlanta Braves at Kansas City Royals, Jul 30, 2025">Jul 30, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Kansas City Royals</span><span class="game-line">Starters: Joey Wentz / Angel Zerpa</span><span class="game-line"><span class="game-result">W: Sam Long</span> <span class="game-result">· L: Daysbel Hernández</span> <span class="game-result">· SV: none</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/kauffman-stadium.webp" width="780" height="585" alt="Kauffman Stadium diamond and crown-topped scoreboard from the stands" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Kauffman2017.jpg" title="Kauffman2017.jpg">Chibears85</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Minnesota Twins <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Target Field</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">I had been wanting to go to Minnesota after seeing their newly built stadium (especially the limestone).  Great mix of working during the day and games at night.  Loved the ease of walking and taking public transport between the airport and the downtown area.   Got to see 3 games during that trip and one was a great extra-inning win against Jhoan Duran</blockquote></figure>
+          <ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> Aug 26–29, 2024 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Minnesota: Atlanta Braves Road Trip</span></li></ul>
+          <p class="companion"><strong>With:</strong> Solo</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Target_Field" aria-label="Opening year source for Target Field">Opened 2010</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=3312" aria-label="Capacity and surface source for Target Field">38,544 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=3312" aria-label="Outfield dimensions source for Target Field">Approx. outfield</a> (L/C/R): 338/404/328 ft</p>
+          <details class="game-log"><summary>Games (3)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="745865"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/745865/feed/live" aria-label="Official MLB box score for Atlanta Braves at Minnesota Twins, Aug 26, 2024">Aug 26, 2024</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Minnesota Twins</span><span class="game-line">Starters: Max Fried / Bailey Ober</span><span class="game-line"><span class="game-result">W: Max Fried</span> <span class="game-result">· L: Bailey Ober</span> <span class="game-result">· SV: none</span></span></li><li data-game="745864"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/745864/feed/live" aria-label="Official MLB box score for Atlanta Braves at Minnesota Twins, Aug 27, 2024">Aug 27, 2024</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Minnesota Twins</span><span class="game-line">Starters: Spencer Schwellenbach / Simeon Woods Richardson</span><span class="game-line"><span class="game-result">W: Raisel Iglesias</span> <span class="game-result">· L: Jhoan Duran</span> <span class="game-result">· SV: none</span></span></li><li data-game="745866"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/745866/feed/live" aria-label="Official MLB box score for Atlanta Braves at Minnesota Twins, Aug 28, 2024">Aug 28, 2024</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Minnesota Twins</span><span class="game-line">Starters: Chris Sale / David Festa</span><span class="game-line"><span class="game-result">W: Chris Sale</span> <span class="game-result">· L: David Festa</span> <span class="game-result">· SV: none</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/target-field.webp" width="780" height="502" alt="Target Field at dusk with the Minneapolis skyline beyond the outfield" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Target_Field_and_skyline_2014-05-14.jpg" title="Target Field and skyline 2014-05-14.jpg">Schwerdf</a> · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Miami Marlins <span aria-hidden="true">·</span> Braves game</p>
+          <h3>loanDepot park</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Been to Miami twice for Marlins v Braves games. The most memorable (and saddest) was being able to see Jose Fernandez pitch before his boat accident and also getting to see Ichiro play before he retired.  Returned this year for my birthday and really enjoyed seeing their support for latin culture with their latin appreciation weekend.</blockquote></figure>
+          <ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> Sep 25–27, 2026 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Miami: Braves Road Trip</span></li></ul>
+          <p class="companion"><strong>With:</strong> Cameron and Brayden</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/LoanDepot_Park" aria-label="Opening year source for loanDepot park">Opened 2012</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=4169" aria-label="Capacity and surface source for loanDepot park">37,446 listed capacity</a> · Artificial turf<br><a href="https://www.mlb.com/news/featured/loandepot-park-guide-capacity-seating-chart-parking-and-more" aria-label="Outfield dimensions source for loanDepot park">Outfield</a> (L/C/R): 345/400/335 ft</p>
+          <details class="game-log"><summary>Games (3)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="823816"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/823816/feed/live" aria-label="Official MLB box score for Atlanta Braves at Miami Marlins, Sep 25, 2026">Sep 25, 2026</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Miami Marlins</span><span class="game-line">Starters: Ray Kerr / Eury Pérez</span><span class="game-line"><span class="game-result">W: Eury Pérez</span> <span class="game-result">· L: Grant Holmes</span> <span class="game-result">· SV: none</span></span></li><li data-game="823813"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/823813/feed/live" aria-label="Official MLB box score for Atlanta Braves at Miami Marlins, Sep 26, 2026">Sep 26, 2026</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Miami Marlins</span><span class="game-line">Starters: Brent Suter / Jack Ralston</span><span class="game-line"><span class="game-result">W: Victor Mederos</span> <span class="game-result">· L: Jack Ralston</span> <span class="game-result">· SV: none</span></span></li><li data-game="823814"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/823814/feed/live" aria-label="Official MLB box score for Atlanta Braves at Miami Marlins, Sep 27, 2026">Sep 27, 2026</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Miami Marlins</span><span class="game-line">Starters: JR Ritchie / Janson Junk</span><span class="game-line"><span class="game-result">W: Michael Petersen</span> <span class="game-result">· L: JR Ritchie</span> <span class="game-result">· SV: Sandy Alcantara</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/loandepot-park.webp" width="780" height="585" alt="Baseball game at loanDepot park under the closed roof" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:LOAN_DEPOT_PARK.jpg" title="LOAN DEPOT PARK.jpg">Ven-Lib</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">New York Mets <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Citi Field</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">First time bringing just Cameron to the game. We took the train to the stadium and he was so amped up.   Ended up eating so much food before the first inning completed that I think he was tired out.  Great to see our Braves in NYC!</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Citi_Field" aria-label="Opening year source for Citi Field">Opened 2009</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=3289" aria-label="Capacity and surface source for Citi Field">41,922 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=3289" aria-label="Outfield dimensions source for Citi Field">Approx. outfield</a> (L/C/R): 334/407/330 ft</p>
+          <details class="game-log"><summary>Games (1)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="246443"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/246443/feed/live" aria-label="Official MLB box score for Atlanta Braves at New York Mets, Sep 22, 2009">Sep 22, 2009</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at New York Mets</span><span class="game-line">Starters: Jair Jurrjens / Nelson Figueroa</span><span class="game-line"><span class="game-result">W: Jair Jurrjens</span> <span class="game-result">· L: Nelson Figueroa</span> <span class="game-result">· SV: Rafael Soriano</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/citi-field.webp" width="780" height="439" alt="Citi Field’s brick exterior and arched entrances" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Citi_Field_(48613685207).jpg" title="Citi Field (48613685207).jpg">Ajay Suresh from New York, NY, USA</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Philadelphia Phillies <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Citizens Bank Park</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">First airplane trip to a ball park with Cameron.   The most memorable was that after a long rain delay, we had to scurry to the aiport for the return flight.  Cam fell asleep on the plane and we immediately hit a groundstop.  He woke up right before the groundstop was lifted and we spent the short flight trying to keep a now fully rested baby entertained.</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron and Tina</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Citizens_Bank_Park" aria-label="Opening year source for Citizens Bank Park">Opened 2004</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=2681" aria-label="Capacity and surface source for Citizens Bank Park">42,901 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=2681" aria-label="Outfield dimensions source for Citizens Bank Park">Approx. outfield</a> (L/C/R): 328/402/330 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/citizens-bank-park.webp" width="780" height="553" alt="View of the diamond and left-field scoreboard at Citizens Bank Park" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Citizens_Bank_Park_2021.jpg" title="Citizens Bank Park 2021.jpg">Chris6d</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Washington Nationals <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Nationals Park</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Been to DC a few times over the years and always love going to games there.  The move to the naval yard was the right move.  Last trip there was to celebrate my birthday with my wife.  Nationals have had a few years where they were great and those are always the best series to see when both teams are good.</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron, Brayden and Tina</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Nationals_Park" aria-label="Opening year source for Nationals Park">Opened 2008</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=3309" aria-label="Capacity and surface source for Nationals Park">41,376 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=3309" aria-label="Outfield dimensions source for Nationals Park">Approx. outfield</a> (L/C/R): 336/402/335 ft</p>
+          <details class="game-log"><summary>Games (2)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="266124"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/266124/feed/live" aria-label="Official MLB box score for Atlanta Braves at Washington Nationals, Sep 26, 2010">Sep 26, 2010</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Washington Nationals</span><span class="game-line">Starters: Brandon Beachy / Liván Hernández</span><span class="game-line"><span class="game-result">W: Sean Burnett</span> <span class="game-result">· L: Kyle Farnsworth</span> <span class="game-result">· SV: Drew Storen</span></span></li><li data-game="246497"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/246497/feed/live" aria-label="Official MLB box score for Atlanta Braves at Washington Nationals, Sep 26, 2009">Sep 26, 2009</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Washington Nationals</span><span class="game-line">Starters: Tommy Hanson / Garrett Mock</span><span class="game-line"><span class="game-result">W: Tommy Hanson</span> <span class="game-result">· L: Garrett Mock</span> <span class="game-result">· SV: none</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/nationals-park.webp" width="780" height="564" alt="Night game at Nationals Park from behind home plate" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Nationals_Park_8.16.19_-_7.jpg" title="Nationals Park 8.16.19 - 7.jpg">APK</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Chicago Cubs <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Wrigley Field</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Booked a trip to see both Milwaukee and Chicago in the same trip.  The Cubs one was memorable in that we had an outfit emergency with Brayden and had to outfit him in Cubs gear.   Lucky for him, he never became a baseball fan and does not hold the cubs outfit against us.</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron, Brayden and Tina <span class="also-there">(and Mike and Jess)</span></p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Wrigley_Field" aria-label="Opening year source for Wrigley Field">Opened 1914</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=17" aria-label="Capacity and surface source for Wrigley Field">41,298 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=17" aria-label="Outfield dimensions source for Wrigley Field">Approx. outfield</a> (L/C/R): 354/397/349 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/wrigley-field.webp" width="780" height="439" alt="Aerial view of Wrigley Field and the surrounding Chicago neighborhood" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Wrigley_Field_in_line_with_sign.jpg" title="Wrigley Field in line with sign.jpg">Sea Cow</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Cincinnati Reds <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Great American Ball Park</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Cameron and I went to Cincy this year for a weekend of food and baseball. Loved the history of the Reds as one of the oldest teams.  The stadium&#x27;s location on the river is quite unique and the older sections of Cincy was fun for sightseeing and exploring.</blockquote></figure>
+          <ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> May 29–Jun 1, 2026 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Cincinnati: Braves Road Trip</span></li></ul>
+          <p class="companion"><strong>With:</strong> Cameron</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Great_American_Ball_Park" aria-label="Opening year source for Great American Ball Park">Opened 2003</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=2602" aria-label="Capacity and surface source for Great American Ball Park">42,319 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=2602" aria-label="Outfield dimensions source for Great American Ball Park">Approx. outfield</a> (L/C/R): 328/404/324 ft</p>
+          <details class="game-log"><summary>Games (3)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="824515"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/824515/feed/live" aria-label="Official MLB box score for Atlanta Braves at Cincinnati Reds, May 29, 2026">May 29, 2026</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Cincinnati Reds</span><span class="game-line">Starters: Grant Holmes / Chris Paddack</span><span class="game-line"><span class="game-result">W: Didier Fuentes</span> <span class="game-result">· L: Chris Paddack</span> <span class="game-result">· SV: none</span></span></li><li data-game="824513"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/824513/feed/live" aria-label="Official MLB box score for Atlanta Braves at Cincinnati Reds, May 30, 2026">May 30, 2026</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Cincinnati Reds</span><span class="game-line">Starters: Martín Pérez / Brady Singer</span><span class="game-line"><span class="game-result">W: Martín Pérez</span> <span class="game-result">· L: Brady Singer</span> <span class="game-result">· SV: Raisel Iglesias</span></span></li><li data-game="824512"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/824512/feed/live" aria-label="Official MLB box score for Atlanta Braves at Cincinnati Reds, May 31, 2026">May 31, 2026</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Cincinnati Reds</span><span class="game-line">Starters: Spencer Strider / Nick Lodolo</span><span class="game-line"><span class="game-result">W: Nick Lodolo</span> <span class="game-result">· L: Spencer Strider</span> <span class="game-result">· SV: Sam Moll</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/great-american-ball-park.webp" width="780" height="496" alt="Field-level view of the stands at Great American Ball Park" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Great_American_Ball_Park_with_The_Gap_on_July_5,_2003_Cincinnati_Reds_versus_New_York_Mets.jpg" title="Great American Ball Park with The Gap on July 5, 2003 Cincinnati Reds versus New York Mets.jpg">RickADikeman</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Milwaukee Brewers <span aria-hidden="true">·</span> Braves game</p>
+          <h3>American Family Field</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Probably our shortest trip to any of these stadiums.  Drove up from Chicago to see the last game of the Brewers v Braves before the Braves traveled down to Chicago.   I liked the city and the stadium but felt they could have been closer to each other.</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron, Brayden and Tina</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/American_Family_Field" aria-label="Opening year source for American Family Field">Opened 2001</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=32" aria-label="Capacity and surface source for American Family Field">40,100 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=32" aria-label="Outfield dimensions source for American Family Field">Approx. outfield</a> (L/C/R): 341/399/345 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/american-family-field.webp" width="780" height="344" alt="Panorama of American Family Field with the roof open" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:American_Family_Field_panoramic_view.jpg" title="American Family Field panoramic view.jpg">baseballmapper</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Pittsburgh Pirates <span aria-hidden="true">·</span> Braves game</p>
+          <h3>PNC Park</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Drove to Pittsburgh from Raleigh to see the entire series.  Loved walking over the bridge to the game.  Probably the best skyline of any MLB stadium.</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron, Brayden and Tina</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/PNC_Park" aria-label="Opening year source for PNC Park">Opened 2001</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=31" aria-label="Capacity and surface source for PNC Park">38,705 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=31" aria-label="Outfield dimensions source for PNC Park">Approx. outfield</a> (L/C/R): 324/398/319 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/pnc-park.webp" width="780" height="520" alt="PNC Park and the yellow Roberto Clemente Bridge across the Allegheny River" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:PNC_Park_with_Roberto_Clemente_Bridge_May_2018.jpg" title="PNC Park with Roberto Clemente Bridge May 2018.jpg">Y2kcrazyjoker4</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Colorado Rockies <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Coors Field</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Celebrating Cam&#x27;s high school graduation with a trip to Denver to see the Braves.  One of the early career starts for Spencer Strider headlines this trip.   Braves played extremely well in this series.  Perfect spring weather, the city was amazing and the food was great.   </blockquote></figure>
+          <ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> Jun 2–6, 2022 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">Braves Road Trip (Denver)</span></li></ul>
+          <p class="companion"><strong>With:</strong> Cameron</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Coors_Field" aria-label="Opening year source for Coors Field">Opened 1995</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=19" aria-label="Capacity and surface source for Coors Field">50,480 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=19" aria-label="Outfield dimensions source for Coors Field">Approx. outfield</a> (L/C/R): 347/415/351 ft</p>
+          <details class="game-log"><summary>Games (4)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="663000"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/663000/feed/live" aria-label="Official MLB box score for Atlanta Braves at Colorado Rockies, Jun 2, 2022">Jun 2, 2022</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Colorado Rockies</span><span class="game-line">Starters: Ian Anderson / Austin Gomber</span><span class="game-line"><span class="game-result">W: Ian Anderson</span> <span class="game-result">· L: Austin Gomber</span> <span class="game-result">· SV: none</span></span></li><li data-game="662980"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/662980/feed/live" aria-label="Official MLB box score for Atlanta Braves at Colorado Rockies, Jun 3, 2022">Jun 3, 2022</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Colorado Rockies</span><span class="game-line">Starters: Max Fried / Chad Kuhl</span><span class="game-line"><span class="game-result">W: A.J. Minter</span> <span class="game-result">· L: Carlos Estévez</span> <span class="game-result">· SV: Kenley Jansen</span></span></li><li data-game="662987"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/662987/feed/live" aria-label="Official MLB box score for Atlanta Braves at Colorado Rockies, Jun 4, 2022">Jun 4, 2022</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Colorado Rockies</span><span class="game-line">Starters: Spencer Strider / Kyle Freeland</span><span class="game-line"><span class="game-result">W: A.J. Minter</span> <span class="game-result">· L: Jhoulys Chacín</span> <span class="game-result">· SV: none</span></span></li><li data-game="662990"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/662990/feed/live" aria-label="Official MLB box score for Atlanta Braves at Colorado Rockies, Jun 5, 2022">Jun 5, 2022</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Colorado Rockies</span><span class="game-line">Starters: Charlie Morton / Ryan Feltner</span><span class="game-line"><span class="game-result">W: Charlie Morton</span> <span class="game-result">· L: Ryan Feltner</span> <span class="game-result">· SV: Kenley Jansen</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/coors-field.webp" width="780" height="585" alt="View of the Coors Field diamond and stands at dusk" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Coors_Field_July_2015.jpg" title="Coors Field July 2015.jpg">Thelastcanadian</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      </div>
+    </div>
+  </section>
+  <section id="former-parks" aria-labelledby="former-heading">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Former MLB homes</p>
+        <h2 id="former-heading">Gone but not forgotten</h2>
+        <p>Three former parks where I saw games. They don't count toward today's 30.</p>
+      </header>
+      <div class="parks-grid">
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Atlanta Braves <span aria-hidden="true">·</span> Braves game</p>
+          <h3>Turner Field</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Getting to see my team at their home stadium about 20 years after becoming a fan was the greatest.   Ended up going numerous times over the years to this stadium. After going to a few home series, we decided to pivot to seeing them on the road which started this entire mission of seeing all of the stadiums.</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron, Brayden and Tina <span class="also-there">(and Mike and Jess)</span></p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Turner_Field" aria-label="Opening year source for Turner Field">Opened 1997</a> · <a href="https://statsapi.mlb.com/api/v1/venues?sportId=1&amp;season=2016&amp;hydrate=fieldInfo%2Clocation" aria-label="Capacity and surface source for Turner Field">49,393 listed capacity</a> · Grass<br><a href="https://statsapi.mlb.com/api/v1/venues?sportId=1&amp;season=2016&amp;hydrate=fieldInfo%2Clocation" aria-label="Outfield dimensions source for Turner Field">Outfield</a> (L/C/R): 335/401/330 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/turner-field.webp" width="780" height="585" alt="Night game at Turner Field viewed from behind home plate" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Turner_Field_2013.jpg" title="Turner Field 2013.jpg">Zpb52</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Washington Nationals <span aria-hidden="true">·</span> Braves game</p>
+          <h3>RFK Stadium</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">We were so excited when Washington became home to the Nationals.  We love DC and the distance from Raleigh is slightly shorter drive than to Atlanta.   This temporary home @ RFK was not the best but I still remember Brian Jordan&#x27;s apparent HR getting called foul.</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron, Brayden and Tina</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Robert_F._Kennedy_Memorial_Stadium" aria-label="Opening year source for RFK Stadium">Opened 1961</a> · <a href="https://statsapi.mlb.com/api/v1/venues?sportId=1&amp;season=2007&amp;hydrate=fieldInfo%2Clocation" aria-label="Capacity and surface source for RFK Stadium">45,016 listed capacity</a> · Grass<br><a href="https://statsapi.mlb.com/api/v1/venues?sportId=1&amp;season=2007&amp;hydrate=fieldInfo%2Clocation" aria-label="Outfield dimensions source for RFK Stadium">Outfield</a> (L/C/R): 336/410/336 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/rfk-stadium.webp" width="780" height="574" alt="Aerial view of the circular exterior of RFK Stadium in Washington" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:RFK_Stadium_(2015).jpg" title="RFK Stadium (2015).jpg">Duane Lempke</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">New York Yankees <span aria-hidden="true">·</span> Other MLB game</p>
+          <h3>Original Yankee Stadium</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">One of the first ballparks we traveled to see.  Was visiting NYC with my girlfriend and we decided to take a trip to the bronx.  Seeing the history of the ballpark was definitely the highlight.</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Tina</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Yankee_Stadium_(1923)" aria-label="Opening year source for Yankee Stadium I">Opened 1923</a> · <a href="https://statsapi.mlb.com/api/v1/venues?sportId=1&amp;season=2008&amp;hydrate=fieldInfo%2Clocation" aria-label="Capacity and surface source for Yankee Stadium I">57,768 listed capacity</a> · Grass<br><a href="https://statsapi.mlb.com/api/v1/venues?sportId=1&amp;season=2008&amp;hydrate=fieldInfo%2Clocation" aria-label="Outfield dimensions source for Yankee Stadium I">Outfield</a> (L/C/R): 318/408/314 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/yankee-stadium-i.webp" width="780" height="592" alt="Aerial view of the original Yankee Stadium in the Bronx" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Yankee_Stadium_aerial_from_Blackhawk.jpg" title="Yankee Stadium aerial from Blackhawk.jpg">Severin St. Martin</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · resized</figcaption></figure>
+      </article>
+      </div>
+      <article class="former-tour"><p class="park-meta">Texas Rangers · Tour only</p><h3>Globe Life Park</h3><figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">First tour with Cameron.   Was in Dallas for my wife&#x27;s work event and brought Cameron for the tour.  We ended up with a private tour and spent about an hour getting all of my baseball questions answered.  Never got to see a game there as it has now been replaced with a new stadium a few years back. </blockquote></figure><p class="companion"><strong>With:</strong> Cameron</p></article>
+    </div>
+  </section>
+  <section id="other-games" aria-labelledby="other-heading">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Honorable mentions</p>
+        <h2 id="other-heading">Been there. Back for the Braves.</h2>
+        <p>Six current parks where I've been to an MLB game but haven't seen the Braves.</p>
+      </header>
+      <div class="parks-grid">
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Baltimore Orioles <span aria-hidden="true">·</span> Other MLB game</p>
+          <h3>Oriole Park at Camden Yards</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">My first time seeing one of the modern stadiums. Loved the warehouse building integral role in the stadium architecture.   Was there for a long weekend and loved being able to walk to the stadium from Baltimore&#x27;s inner harbor.</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Tina</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Oriole_Park_at_Camden_Yards" aria-label="Opening year source for Oriole Park at Camden Yards">Opened 1992</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=2" aria-label="Capacity and surface source for Oriole Park at Camden Yards">42,455 listed capacity</a> · Grass<br><a href="https://www.mlb.com/orioles/ballpark/ground-rules" aria-label="Outfield dimensions source for Oriole Park at Camden Yards">Outfield</a> (L/C/R): 333/400/318 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/oriole-park-at-camden-yards.webp" width="780" height="585" alt="View over the diamond toward the brick warehouse at Camden Yards" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:OrioleParkatCamdenYardsSummer2025.jpg" title="OrioleParkatCamdenYardsSummer2025.jpg">Aspifi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">New York Yankees <span aria-hidden="true">·</span> Other MLB game</p>
+          <h3>Yankee Stadium (current)</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">On a different trip to NYC, we decided we wanted to see both of  the new Mets and Yankees stadiums.  Amazing stadium but did not have the feel of the original Yankees stadium.  Ended up returning a few years later for Hall of Fame Induction Ceremonies which coincided with Derek Jeter&#x27;s final season.  The one game we saw he did not play in (had the day off from the lineup)</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Yankee_Stadium" aria-label="Opening year source for Yankee Stadium II">Opened 2009</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=3313" aria-label="Capacity and surface source for Yankee Stadium II">46,537 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=3313" aria-label="Outfield dimensions source for Yankee Stadium II">Approx. outfield</a> (L/C/R): 318/408/313 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/yankee-stadium-ii.webp" width="780" height="522" alt="Aerial view of the current Yankee Stadium and its white exterior" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Yankee_Stadium_overhead_2010.jpg" title="Yankee Stadium overhead 2010.jpg">vtravelled.com</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Toronto Blue Jays <span aria-hidden="true">·</span> Other MLB game</p>
+          <h3>Rogers Centre</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">My first trip to Cananda with my girlfriend the year we got engaged.   Watched the game from the hard rock located in right field</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Tina</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Rogers_Centre" aria-label="Opening year source for Rogers Centre">Opened 1989</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=14" aria-label="Capacity and surface source for Rogers Centre">39,150 listed capacity</a> · Artificial turf<br><a href="https://www.mlb.com/news/featured/rogers-centre-guide-capacity-seating-chart-parking-and-more" aria-label="Outfield dimensions source for Rogers Centre">Outfield</a> (L/C/R): 328/400/328 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/rogers-centre.webp" width="780" height="439" alt="Rogers Centre from the stands with its roof open" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Interior_of_Rogers_Centre_(Roof_Open)_2024.jpg" title="Interior of Rogers Centre (Roof Open) 2024.jpg">JFVoll</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Chicago White Sox <span aria-hidden="true">·</span> Other MLB game</p>
+          <h3>Rate Field (listed as Guaranteed Rate Field)</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Late minute decision to go to a White Sox game when we were in Chicago celebrating the 4th of July.  Picked up a great deal on. bleacher tickets and just enjoyed the game with Cameron.</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Rate_Field" aria-label="Opening year source for Guaranteed Rate Field">Opened 1991</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=4" aria-label="Capacity and surface source for Guaranteed Rate Field">40,126 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=4" aria-label="Outfield dimensions source for Guaranteed Rate Field">Approx. outfield</a> (L/C/R): 328/400/335 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/guaranteed-rate-field.webp" width="780" height="585" alt="Baseball diamond and center-field scoreboard at the White Sox ballpark" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Chicago,_Illinois,_U.S._(2023)_-_062.jpg" title="Chicago, Illinois, U.S. (2023) - 062.jpg">Another Believer</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">Arizona Diamondbacks <span aria-hidden="true">·</span> Other MLB game</p>
+          <h3>Chase Field</h3></div>
+          <div class="park-memories"><figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Two great memories.  The first is going to the game with my roomate Greg as he was apartment hunting in advance of his move to AZ.  The second one is for his wedding while my wife and I were expecting our first child. The second one is what I call the no hitter that wasn&#x27;t. Ping me for details if you want the entire backstory!</blockquote></figure><figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">The most memorable game to me is one that I was not a fan of either team, but what happened in the game and who was there is what makes it so special.  The game was the Colorado Rockies @ the Arizona Diamondbacks (<a href="https://www.baseball-reference.com/boxes/ARI/ARI200309140.shtml">https://www.baseball-reference.com/boxes/ARI/ARI200309140.shtml</a>).  Randy Johnson threw a 1 hitter in the game.  What is memorable to me is that we were there for one of my best friends&#x27; weddings, and my wife was pregnant with Cameron.  September in Arizona is notoriously hot, and with my wife being 6 months pregnant, she was uncomfortable during the 5th inning and asked me to get her water from the concession stand.   I have been to many games and did not think anything of it.  Late in the game, I believed I was witnessing a no-hitter live, only to look at the scoreboard to see there was one hit.   When I left for the concession stand, Randy gave up a hit, and that was it for the game.  I always joke that I saw Randy throw a no-hitter :)</blockquote></figure></div>
+          <p class="companion"><strong>With:</strong> Tina and Greg</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Chase_Field" aria-label="Opening year source for Chase Field">Opened 1998</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=15" aria-label="Capacity and surface source for Chase Field">48,405 listed capacity</a> · Artificial turf<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=15" aria-label="Outfield dimensions source for Chase Field">Approx. outfield</a> (L/C/R): 329/406/334 ft</p>
+          <details class="game-log"><summary>Games (1)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="14999"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/14999/feed/live" aria-label="Official MLB box score for Colorado Rockies at Arizona Diamondbacks, Sep 14, 2003">Sep 14, 2003</a></strong> <span aria-hidden="true">·</span> <span>Colorado Rockies at Arizona Diamondbacks</span><span class="game-line">Starters: Jason Jennings / Randy Johnson</span><span class="game-line"><span class="game-result">W: Randy Johnson</span> <span class="game-result">· L: Jason Jennings</span> <span class="game-result">· SV: none</span></span><span class="game-line">At Bank One Ballpark (now Chase Field), Arizona won 5–0. Randy Johnson threw a one-hit shutout; Rene Reyes singled in the fifth for Colorado’s only hit.</span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/chase-field.webp" width="780" height="520" alt="Street-level view of Chase Field’s exterior in Phoenix" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Chase_Field_-_2011-07-11_-_Exterior_North_East_(1).jpg" title="Chase Field - 2011-07-11 - Exterior North East (1).jpg">Cygnusloop99</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · resized</figcaption></figure>
+      </article>
+      <article class="park-entry">
+        <div class="park-copy">
+          <div class="park-ident"><p class="park-meta">San Francisco Giants <span aria-hidden="true">·</span> Other MLB game</p>
+          <h3>Oracle Park</h3></div>
+          <figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Cameron&#x27;s first west coast trip with my parents. Got to see lots of sites and rode the trolley. Stadium was great (love the stadiums that are on the water.).  I would rate the pirates stadum slightly higher up the scale but still an amazing ballpark!   </blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron, Tina, Mom and Dad</p>
+          <p class="venue-facts"><a href="https://en.wikipedia.org/wiki/Oracle_Park" aria-label="Opening year source for Oracle Park">Opened 2000</a> · <a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=2395" aria-label="Capacity and surface source for Oracle Park">41,311 listed capacity</a> · Grass<br><a href="https://baseballsavant.mlb.com/leaderboard/statcast-venue?batSide=All&amp;condition=All&amp;rolling=0&amp;speed=95&amp;tracking=All&amp;venueId=2395" aria-label="Outfield dimensions source for Oracle Park">Approx. outfield</a> (L/C/R): 340/391/304 ft</p>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/oracle-park.webp" width="780" height="585" alt="Oracle Park from the stands with San Francisco Bay beyond the outfield" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:AT%26T_Park_Overlooking_San_Francisco_Bay.jpg" title="AT&amp;T Park Overlooking San Francisco Bay.jpg">Alex Hendricks</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure>
+      </article>
+      </div>
+    </div>
+  </section>
+  <section id="speedway-classic" aria-labelledby="speedway-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Outside the 30 · Bristol, Tennessee</p>
+        <h2 id="speedway-heading">MLB Speedway Classic</h2>
+        <p>A one-game event at Bristol Motor Speedway, separate from the 30-ballpark count.</p>
+      </div>
+      <div class="speedway-layout">
+        <div class="speedway-copy">
+          <ul class="trip-list" aria-label="Logged trips"><li><span class="trip-label">Trip:</span> Aug 1–3, 2025 <span class="trip-separator" aria-hidden="true">·</span> <span class="trip-title">MLB Speedway Classic - Cincinnati Reds v Atlanta Braves</span></li></ul>
+          <p class="speedway-facts">Tennessee's first regular-season MLB game drew a record 91,032 fans. It started Saturday, Aug 2, 2025, was suspended in the first inning because of rain, and finished Sunday, Aug 3. The Braves beat the Reds 4–2, with two home runs from Eli White.</p>
+          <p class="venue-facts"><a href="https://www.mlb.com/news/major-league-games-at-non-mlb-ballparks">MLB: venue and attendance</a> · <a href="https://www.mlb.com/news/speedway-classic-2025-top-moments">MLB: game recap</a></p>
+          <figure class="memory-note speedway-memory"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">We went to both. For the Saturday, it got rained out. We got soaked waiting through the rain delays and eventually left before it got canceled.  Went to the makeup day.  Amazing site as the racetrack was like twice the size of an average baseball fields</blockquote></figure>
+          <p class="companion"><strong>With:</strong> Cameron</p>
+          <details class="game-log"><summary>Games (1)</summary><p class="game-source-key">Official MLB box scores. Starters: away / home. W, L and SV are the pitching decisions.</p><ul><li data-game="776907"><strong><a class="game-date" href="https://statsapi.mlb.com/api/v1.1/game/776907/feed/live" aria-label="Official MLB box score for Atlanta Braves at Cincinnati Reds, Aug 2–3, 2025">Aug 2–3, 2025</a></strong> <span aria-hidden="true">·</span> <span>Atlanta Braves at Cincinnati Reds</span><span class="game-line">Starters: Austin Cox / Chase Burns</span><span class="game-line"><span class="game-result">W: Hurston Waldrep</span> <span class="game-result">· L: Brent Suter</span> <span class="game-result">· SV: Raisel Iglesias</span></span></li></ul></details>
+        </div>
+        <figure class="venue-photo"><img class="park-photo" src="assets/ballparks/bristol-motor-speedway.webp" width="900" height="675" alt="The lit baseball field inside Bristol Motor Speedway at the 2025 MLB Speedway Classic" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:MLB_Speedway_Classic_%2725_First_Pitch.jpg">Brycenrichter</a> · CC0 1.0 · resized</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="spring-training" aria-labelledby="spring-heading">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Spring training</p>
+        <h2 id="spring-heading">Completing the Florida circuit</h2>
+        <p>I love spring training. The games are exhibitions, though, and for me the accomplishment was getting around the whole <a href="https://www.mlb.com/spring-training/ballparks">Grapefruit League circuit</a>. From 2023 through 2026, I made it to all 13 Florida sites, counting the ballparks two teams share only once.</p>
+      </header>
+      <div class="spring-banner"><figure class="venue-photo"><img class="park-photo" src="assets/ballparks/cooltoday-park.webp" width="780" height="422" alt="CoolToday Park’s diamond and mostly empty grandstand" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:CoolToday_Park.jpg" title="CoolToday Park.jpg">Nemov</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · resized</figcaption></figure><p><strong>13 of 13 Florida parks.</strong> I saw the Braves at 12 of them. At JetBlue Park, I saw the Red Sox play the Orioles. I keep these trips separate from my 30-park MLB list.</p></div>
+      <ul class="spring-grid" aria-label="Completed Grapefruit League visits">
+      <li class="spring-entry"><p class="park-meta">North Port, FL</p><h3>CoolToday Park</h3><ul><li><strong>Atlanta Braves</strong><span>Braves · 2023, 2024, 2025, 2026</span></li></ul><p class="companion spring-with"><strong>With:</strong> Cameron</p></li>
+      <li class="spring-entry"><p class="park-meta">Sarasota, FL</p><h3>Ed Smith Stadium</h3><ul><li><strong>Baltimore Orioles</strong><span>Braves · 2026</span></li></ul></li>
+      <li class="spring-entry"><p class="park-meta">Fort Myers, FL</p><h3>JetBlue Park</h3><ul><li><strong>Boston Red Sox</strong><span>Red Sox vs. Orioles · 2026</span></li></ul></li>
+      <li class="spring-entry"><p class="park-meta">Lakeland, FL</p><h3>Publix Field at Joker Marchant Stadium</h3><ul><li><strong>Detroit Tigers</strong><span>Braves · 2026</span></li></ul></li>
+      <li class="spring-entry"><p class="park-meta">West Palm Beach, FL</p><h3>CACTI Park of the Palm Beaches</h3><ul><li><strong>Houston Astros</strong><span>Braves · 2023</span></li><li><strong>Washington Nationals</strong><span>Braves · 2025</span></li></ul></li>
+      <li class="spring-entry"><p class="park-meta">Jupiter, FL</p><h3>Roger Dean Chevrolet Stadium</h3><ul><li><strong>Miami Marlins</strong><span>Braves · 2025</span></li><li><strong>St. Louis Cardinals</strong><span>Co-tenant; no game logged</span></li></ul></li>
+      <li class="spring-entry"><p class="park-meta">Fort Myers, FL</p><h3>Hammond Stadium</h3><ul><li><strong>Minnesota Twins</strong><span>Braves · 2023, 2025</span></li></ul><p class="companion spring-with"><strong>With:</strong> Cameron</p></li>
+      <li class="spring-entry"><p class="park-meta">Port St. Lucie, FL</p><h3>Clover Park</h3><ul><li><strong>New York Mets</strong><span>Braves · 2023</span></li></ul></li>
+      <li class="spring-entry"><p class="park-meta">Tampa, FL</p><h3>George M. Steinbrenner Field</h3><ul><li><strong>New York Yankees</strong><span>Braves · 2023, 2026</span></li></ul></li>
+      <li class="spring-entry"><p class="park-meta">Clearwater, FL</p><h3>BayCare Ballpark</h3><ul><li><strong>Philadelphia Phillies</strong><span>Braves · 2024</span></li></ul></li>
+      <li class="spring-entry"><p class="park-meta">Bradenton, FL</p><h3>LECOM Park</h3><ul><li><strong>Pittsburgh Pirates</strong><span>Braves · 2024</span></li></ul></li>
+      <li class="spring-entry"><p class="park-meta">Port Charlotte, FL</p><h3>Charlotte Sports Park</h3><ul><li><strong>Tampa Bay Rays</strong><span>Braves · 2024, 2026</span></li></ul></li>
+      <li class="spring-entry"><p class="park-meta">Dunedin, FL</p><h3>TD Ballpark</h3><ul><li><strong>Toronto Blue Jays</strong><span>Braves · 2024</span></li></ul></li>
+      </ul>
+    </div>
+  </section>
+  <section id="whats-left" aria-labelledby="left-heading">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">20 down, 10 to go</p>
+        <h2 id="left-heading">What's left</h2>
+        <p>These are the 10 current parks where I haven't seen a game yet.</p>
+      </header>
+      <div class="next-grid">
+        <div class="next-list">
+          <h3>Seven I haven't visited</h3>
+          <ul>
+          <li><strong>Tropicana Field</strong><span>Tampa Bay Rays</span></li>
+          <li><strong>Progressive Field</strong><span>Cleveland Guardians</span></li>
+          <li><strong>Angel Stadium</strong><span>Los Angeles Angels</span></li>
+          <li><strong>Sutter Health Park</strong><span>Athletics</span></li>
+          <li><strong>T-Mobile Park</strong><span>Seattle Mariners</span></li>
+          <li><strong>Globe Life Field</strong><span>Texas Rangers</span></li>
+          <li><strong>Busch Stadium</strong><span>St. Louis Cardinals</span></li>
+          </ul>
+        </div>
+        <div class="next-list">
+          <h3>Three I've toured</h3>
+          <ul>
+          <li><strong>Daikin Park (formerly Minute Maid Park)</strong><span>Houston Astros</span><figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Was in Houston for our anniversary but the Astros were out of town.  Decided to book a stadium tour and loved the history of the team and also the really cool train in the outfield.</blockquote></figure><span class="companion"><strong>With:</strong> Tina</span></li>
+          <li><strong>Dodger Stadium</strong><span>L.A. Dodgers</span><figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Was able to tour Dodger stadium with Cameron and Brayden.   Was fun to see the 3rd oldest active MLB ballpark and really want to go back for a game.  Scheduling has been a challenge so far but maybe in 2027!</blockquote></figure><span class="companion"><strong>With:</strong> Cameron and Brayden</span></li>
+          <li><strong>Petco Park</strong><span>San Diego Padres</span><figure class="memory-note"><figcaption>Raw, unedited</figcaption><blockquote class="raw-memory">Same trip as the LA Dodgers stadium tour. We were visiting our family on the west coast and was able to book a tour of SD.   The stadium and the gaslamp quarter were the top highlights of the tour.  Love the warehouse in left field reminding me some of Camden Yards.   Loved the city.</blockquote></figure><span class="companion"><strong>With:</strong> Cameron, Brayden and Tina</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="next-note">The Braves list is 16 parks: these 10 plus the <a href="#other-games">six where I've seen another matchup</a>.</p>
+    </div>
+  </section>
+  <section id="tracker" aria-labelledby="tracker-heading">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">The ballpark log</p>
+        <h2 id="tracker-heading">The full MLB tracker</h2>
+        <p>The 49 MLB park entries in my spreadsheet: 27 with a game or tour, and 22 with neither. Home years are from the tracker, which starts in 1995; they aren't the years I attended. The park names here match the sheet, including some older names.</p>
+      </header>
+      <p class="tracker-note">Park facts are linked to their sources. Listed capacity is for baseball and can vary by season or configuration. L/C/R means left field line, center field, and right field line. Approximate dimensions are rounded Statcast estimates; former ballpark stats use the last season the team played there.</p>
+      <p class="tracker-note" id="tracker-note">Scroll sideways if needed. A dash means no mark in the sheet. Fenway's row marks the Braves visit; I also remember the Brewers game noted above. The “Who went” names are grouped by park, not by individual game.</p>
+      <div class="tracker-scroll" role="region" aria-label="Scrollable MLB tracker" tabindex="0">
+        <table class="tracker" aria-label="MLB ballparks and attendance" aria-describedby="tracker-note">
+          <thead><tr><th scope="col">Division</th><th scope="col">Team</th><th scope="col">Ballpark</th><th scope="col">Home years since '95</th><th scope="col">Braves</th><th scope="col">Other MLB</th><th scope="col">Tour</th><th scope="col">Any game</th><th scope="col">Any visit</th><th scope="col">Who went</th></tr></thead>
+          <tbody>
+              <tr><td>AL East</td><td>Baltimore Orioles</td><th scope="row">Oriole Park at Camden Yards</th><td>1995–Present</td><td>–</td><td>Yes</td><td>–</td><td>Game</td><td>Visited</td><td>Tina</td></tr>
+              <tr><td>AL East</td><td>Boston Red Sox</td><th scope="row">Fenway Park</th><td>1995–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Tina, Mom and Dad</td></tr>
+              <tr><td>AL East</td><td>New York Yankees</td><th scope="row">Yankee Stadium I</th><td>1995–2008</td><td>–</td><td>Yes</td><td>–</td><td>Game</td><td>Visited</td><td>Tina</td></tr>
+              <tr><td>AL East</td><td>New York Yankees</td><th scope="row">Yankee Stadium II</th><td>2009–Present</td><td>–</td><td>Yes</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron</td></tr>
+              <tr><td>AL East</td><td>Tampa Bay Rays</td><th scope="row">Tropicana Field</th><td>1998–Present</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>AL East</td><td>Toronto Blue Jays</td><th scope="row">Rogers Centre</th><td>1995–Present</td><td>–</td><td>Yes</td><td>–</td><td>Game</td><td>Visited</td><td>Tina</td></tr>
+              <tr><td>AL Central</td><td>Chicago White Sox</td><th scope="row">Guaranteed Rate Field</th><td>1995–Present</td><td>–</td><td>Yes</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron</td></tr>
+              <tr><td>AL Central</td><td>Cleveland Guardians</td><th scope="row">Progressive Field</th><td>1995–Present</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>AL Central</td><td>Detroit Tigers</td><th scope="row">Tiger Stadium</th><td>1995–1999</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>AL Central</td><td>Detroit Tigers</td><th scope="row">Comerica Park</th><td>2000–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron</td></tr>
+              <tr><td>AL Central</td><td>Kansas City Royals</td><th scope="row">Kauffman Stadium</th><td>1995–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Solo</td></tr>
+              <tr><td>AL Central</td><td>Minnesota Twins</td><th scope="row">H.H.H. Metrodome</th><td>1995–2009</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>AL Central</td><td>Minnesota Twins</td><th scope="row">Target Field</th><td>2010–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Solo</td></tr>
+              <tr><td>AL West</td><td>Houston Astros</td><th scope="row">Astrodome</th><td>1995–1999</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>AL West</td><td>Houston Astros</td><th scope="row">Minute Maid Park</th><td>2000–Present</td><td>–</td><td>–</td><td>Yes</td><td>No Game</td><td>Visited</td><td>Tina</td></tr>
+              <tr><td>AL West</td><td>Los Angeles Angels</td><th scope="row">Angel Stadium</th><td>1995–Present</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>AL West</td><td>Oakland Athletics</td><th scope="row">Oakland Coliseum</th><td>1995–2024</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>AL West</td><td>Oakland Athletics</td><th scope="row">Sutter Health Park</th><td>2025–Present</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>AL West</td><td>Seattle Mariners</td><th scope="row">Kingdome</th><td>1995–1999</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>AL West</td><td>Seattle Mariners</td><th scope="row">T-Mobile Park</th><td>1999–Present</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>AL West</td><td>Texas Rangers</td><th scope="row">Globe Life Park</th><td>1995–2019</td><td>–</td><td>–</td><td>Yes</td><td>No Game</td><td>Visited</td><td>Cameron</td></tr>
+              <tr><td>AL West</td><td>Texas Rangers</td><th scope="row">Globe Life Field</th><td>2020–Present</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL East</td><td>Atlanta Braves</td><th scope="row">Atlanta–Fulton County Stadium</th><td>1995–1996</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL East</td><td>Atlanta Braves</td><th scope="row">Turner Field</th><td>1997–2016</td><td>Yes</td><td>–</td><td>Yes</td><td>Game</td><td>Visited</td><td>Cameron, Brayden and Tina <span class="also-there">(and Mike and Jess)</span></td></tr>
+              <tr><td>NL East</td><td>Atlanta Braves</td><th scope="row">Truist Park</th><td>2017–Present</td><td>Yes</td><td>–</td><td>Yes</td><td>Game</td><td>Visited</td><td>Cameron <span class="also-there">(and Adam)</span></td></tr>
+              <tr><td>NL East</td><td>Miami Marlins</td><th scope="row">Pro Player/Sun Life Stadium</th><td>1995–2011</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL East</td><td>Miami Marlins</td><th scope="row">loanDepot park</th><td>2012–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron and Brayden</td></tr>
+              <tr><td>NL East</td><td>New York Mets</td><th scope="row">Shea Stadium</th><td>1995–2008</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL East</td><td>New York Mets</td><th scope="row">Citi Field</th><td>2009–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron</td></tr>
+              <tr><td>NL East</td><td>Philadelphia Phillies</td><th scope="row">Veterans Stadium</th><td>1995–2003</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL East</td><td>Philadelphia Phillies</td><th scope="row">Citizens Bank Park</th><td>2004–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron and Tina</td></tr>
+              <tr><td>NL East</td><td>Washington Nationals</td><th scope="row">RFK Stadium</th><td>2005–2007</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron, Brayden and Tina</td></tr>
+              <tr><td>NL East</td><td>Washington Nationals</td><th scope="row">Nationals Park</th><td>2008–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron, Brayden and Tina</td></tr>
+              <tr><td>NL Central</td><td>Chicago Cubs</td><th scope="row">Wrigley Field</th><td>1995–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron, Brayden and Tina <span class="also-there">(and Mike and Jess)</span></td></tr>
+              <tr><td>NL Central</td><td>Cincinnati Reds</td><th scope="row">Riverfront Stadium</th><td>1995–2002</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL Central</td><td>Cincinnati Reds</td><th scope="row">Great American Ball Park</th><td>2003–Present</td><td>Yes</td><td>–</td><td>Yes</td><td>Game</td><td>Visited</td><td>Cameron</td></tr>
+              <tr><td>NL Central</td><td>Milwaukee Brewers</td><th scope="row">Milwaukee County Stadium</th><td>1995–2000</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL Central</td><td>Milwaukee Brewers</td><th scope="row">American Family Field</th><td>2001–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron, Brayden and Tina</td></tr>
+              <tr><td>NL Central</td><td>Pittsburgh Pirates</td><th scope="row">Three Rivers Stadium</th><td>1995–2000</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL Central</td><td>Pittsburgh Pirates</td><th scope="row">PNC Park</th><td>2001–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron, Brayden and Tina</td></tr>
+              <tr><td>NL Central</td><td>St. Louis Cardinals</td><th scope="row">Busch Memorial Stadium</th><td>1995–2005</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL Central</td><td>St. Louis Cardinals</td><th scope="row">Busch Stadium III</th><td>2006–Present</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL West</td><td>Arizona D-backs</td><th scope="row">Chase Field</th><td>1998–Present</td><td>–</td><td>Yes</td><td>–</td><td>Game</td><td>Visited</td><td>Tina and Greg</td></tr>
+              <tr><td>NL West</td><td>Colorado Rockies</td><th scope="row">Coors Field</th><td>1995–Present</td><td>Yes</td><td>–</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron</td></tr>
+              <tr><td>NL West</td><td>L.A. Dodgers</td><th scope="row">Dodger Stadium</th><td>1995–Present</td><td>–</td><td>–</td><td>Yes</td><td>No Game</td><td>Visited</td><td>Cameron and Brayden</td></tr>
+              <tr><td>NL West</td><td>San Diego Padres</td><th scope="row">Qualcomm Stadium</th><td>1995–2003</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL West</td><td>San Diego Padres</td><th scope="row">Petco Park</th><td>2004–Present</td><td>–</td><td>–</td><td>Yes</td><td>No Game</td><td>Visited</td><td>Cameron, Brayden and Tina</td></tr>
+              <tr><td>NL West</td><td>San Francisco Giants</td><th scope="row">Candlestick Park</th><td>1995–1999</td><td>–</td><td>–</td><td>–</td><td>No Game</td><td>Not Visited</td><td>–</td></tr>
+              <tr><td>NL West</td><td>San Francisco Giants</td><th scope="row">Oracle Park</th><td>2000–Present</td><td>–</td><td>Yes</td><td>–</td><td>Game</td><td>Visited</td><td>Cameron, Tina, Mom and Dad</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tracker-note tracker-footnote">I left out the games I went to with big groups over the years. Those were their own thing.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="https://todkap.github.io/writing.html">Back to Writing</a>
+    <p class="note">Todd Kaplinger<span class="dot">.</span></p>
+  </div>
+</footer>
+</body>
+</html>
