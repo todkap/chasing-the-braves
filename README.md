@@ -10,36 +10,47 @@ Review the companion names before publishing. The MLB park memory blocks reprodu
 
 For a local private preview, open the unzipped `index.html` beside `styles.css` and `assets/`. The bundled images and verified copy of the site's stylesheet are included. Navigation links go back to the main todkap.github.io site. The facts and Wikimedia Commons photos link to their sources. Todd’s personal photos are credited by name and date. The Chase Field ticket-stub photo is credited separately. No live API calls run on page load.
 
-## Updating an existing v12 deployment to v14
+## Updating an existing v14 deployment to v15
 
-Replace `index.html` and `README.md` at the project repo root. Upload the files below under `assets/ballparks/`. If you already deployed v13, the first three files are already in that build. You can also merge the entire bundled `assets/ballparks/` folder; old unused image files may stay in the repo.
+Replace `index.html` and `README.md` at the project repo root, and add the files below under `assets/ballparks/`. You can instead merge the entire bundled `assets/ballparks/` folder. No change to `styles.css` or the separate main-site homepage is needed.
 
-- `citi-field-2009-09-22-todd.webp`
-- `nationals-park-2009-09-26-todd.webp`
-- `chase-field-1998-ticket.webp`
-- `bristol-speedway-classic-2025-todd.webp`
-- `comerica-park-2025-09-19-todd.webp`
-- `kauffman-stadium-2025-07-28-todd.webp`
-- `fenway-park-2025-05-16-todd.webp`
-- `target-field-2024-08-26-todd.webp`
-- `truist-park-2023-nlds-todd.webp`
-- `cooltoday-park-2023-02-27-todd.webp`
-- `cincinnati-scoreboard-2026-05-29.webp`
-- `target-field-lightning-2024-08-26.webp`
-- `coors-field-tour-2022-06-04.webp`
-- `truist-nlds-game-2-ticket-2023.webp`
-- `truist-nlds-game-1-cameron-2022.webp`
-- `minute-maid-tour-2024-07-01.webp`
-- `cooltoday-harris-2023-02-27.webp`
-- `truist-park-day-2022-07-13.webp`
+- `spring-baycare-ballpark-2024-02-28-pregame-at-baycare-ballpark.webp`
+- `spring-cacti-park-of-the-palm-beaches-2023-03-03-astros-world-champions-sculpture.webp`
+- `spring-cacti-park-of-the-palm-beaches-2023-03-03-braves-and-astros-lineups.webp`
+- `spring-cacti-park-of-the-palm-beaches-2023-03-03-outfield-and-grandstand.webp`
+- `spring-charlotte-sports-park-2024-02-24-kelenic-and-the-braves-warming-up.webp`
+- `spring-charlotte-sports-park-2026-02-21-spring-training-26-scoreboard.webp`
+- `spring-charlotte-sports-park-2026-02-21-view-from-behind-the-plate.webp`
+- `spring-clover-park-2023-03-02-clover-park-from-outside.webp`
+- `spring-clover-park-2023-03-02-the-entrance.webp`
+- `spring-cooltoday-park-2024-02-26-practice-area.webp`
+- `spring-cooltoday-park-2024-02-26-riley-on-deck.webp`
+- `spring-cooltoday-park-2026-02-25-a-closer-look-at-skenes.webp`
+- `spring-cooltoday-park-2026-02-25-paul-skenes-on-the-mound.webp`
+- `spring-ed-smith-stadium-2026-02-28-handwritten-lineups.webp`
+- `spring-george-m-steinbrenner-field-2023-02-26-the-entrance-and-retired-number-displays.webp`
+- `spring-george-m-steinbrenner-field-2026-02-26-braves-and-yankees-lineups.webp`
+- `spring-george-m-steinbrenner-field-2026-02-26-the-scoreboard.webp`
+- `spring-hammond-stadium-2023-02-28-batting-practice.webp`
+- `spring-hammond-stadium-2023-02-28-twins-territory-gate.webp`
+- `spring-jetblue-park-2026-03-01-the-green-monster-and-manual-scoreboard.webp`
+- `spring-lecom-park-2024-02-27-braves-and-pirates-lineups.webp`
+- `spring-lecom-park-2024-02-27-the-entrance.webp`
+- `spring-lecom-park-2024-02-27-view-from-the-outfield.webp`
+- `spring-publix-field-at-joker-marchant-stadium-2026-03-02-braves-and-tigers-lineups.webp`
+- `spring-publix-field-at-joker-marchant-stadium-2026-03-02-view-from-the-outfield.webp`
+- `spring-roger-dean-chevrolet-stadium-2025-02-28-the-entrance.webp`
+- `spring-roger-dean-chevrolet-stadium-2025-02-28-view-of-the-field.webp`
+- `spring-td-ballpark-2024-03-02-batting-practice-at-td-ballpark.webp`
+- `spring-td-ballpark-2024-03-02-the-entrance.webp`
 
-No change to `styles.css` or the separate main-site homepage is needed. Preview the Coors selfie, family photo and other keepsakes before you commit, and keep only the ones you want to share.
+Review the photos and companion names locally before you commit. The Ed Smith entry uses the handwritten lineup board as a keepsake; it does not use a scoreboard as a park view. The spring game log includes dates with no accompanying photo.
 
 ## To swap in your own photo
 
 Replace the source path, alt text, width and height on the image tag and remove or update the Wikimedia credit. The Truist photo is used both at the top and in its park entry, so change both references if you replace the file path.
 
-The Trip lines use dates and titles from the itinerary list, not individual game dates. The expandable Games lists cover 38 selected, confirmed games, including Bristol. This is not a complete attendance log. Game dates and pitchers link to official MLB box scores. The one-game Bristol event is outside the 30-park count and the tracker.
+The Trip lines use dates and titles from the itinerary list, not individual game dates. The expandable Games lists cover 38 selected MLB games, including Bristol, and a separate 26-game spring log. This is not a complete attendance log. Game dates and pitchers link to official MLB box scores. The one-game Bristol event is outside the 30-park count and the tracker.
 
 ## Checks against the workbook
 
